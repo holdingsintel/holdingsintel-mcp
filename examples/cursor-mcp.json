@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "holdingsintel": {
-      "url": "https://mcp.holdingsintel.com/sse"
+      "url": "https://mcp.holdingsintel.com/mcp"
     }
   }
 }

@@ -36,7 +36,7 @@ Every signal returns the same envelope: the source, the quarter the data covers,
 ```json
 {
   "source": "HoldingsIntel",
-  "data_as_of": "2026-Q2",
+  "data_as_of": "2026-Q3",
   "signal_type": "convergence",
   "description": "...",
   "results": [{ "rank": 1, "ticker": "...", "company_name": "..." }]

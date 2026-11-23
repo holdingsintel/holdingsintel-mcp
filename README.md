@@ -2,37 +2,50 @@
 
 Ask your AI assistant what hedge funds, company insiders, activist investors and members of Congress are trading, and get answers built from their SEC filings and official disclosures, with filing dates and links back to the source.
 
-[www.holdingsintel.com](https://www.holdingsintel.com) · [Setup guide](https://www.holdingsintel.com/mcp) · [Developers](https://www.holdingsintel.com/developers)
+[www.holdingsintel.com](https://www.holdingsintel.com) · [AI Assistants Setup](https://www.holdingsintel.com/mcp) · [Developers](https://www.holdingsintel.com/developers)
 
 ## Connect
 
 One URL works in every client. The server speaks Streamable HTTP:
 
 ```
-https://mcp.holdingsintel.com/sse
+https://mcp.holdingsintel.com/mcp
 ```
 
-No account needed to start. For your plan's full limits and history, sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > API Keys > Create Key**, and your client config comes back with the key filled in.
+No account needed to start: the free preview gives you 25 calls per day across 16 read-only research tools. A free HoldingsIntel account raises your allowance to 100 calls per day, unlocks exact Verdicts on 12 major stocks plus 5 custom Verdicts per 30 days, and adds Watchlist and saved research lists (`compare_funds` requires Pro or Pro Plus; Pro: 5,000/day; Pro Plus: 10,000/day). Sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > API Keys > Create Key**, and your client config comes back with the key filled in.
 
 | Client | Steps |
 |---|---|
-| Claude Desktop | **Settings > Connectors > Add custom connector**. Name it HoldingsIntel and paste the URL. |
-| Claude Code | `claude mcp add --transport http holdingsintel https://mcp.holdingsintel.com/sse` |
-| ChatGPT | Turn on **Developer mode**, open **Apps > Create**, name it HoldingsIntel and paste the URL (Streamable HTTP). |
+| Claude | **Customize > Connectors > + Add > Add custom connector**. Name it HoldingsIntel, paste the URL, and click **Add**. |
+| ChatGPT | Turn on **Developer Mode** in **Settings > Advanced**, open **Plugins > + > Add custom MCP server**, name it HoldingsIntel, paste the URL, leave authentication set to **No authentication**, and click **Create as a plugin**. |
+| Claude Code | `claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp` |
 | Cursor | **Settings > MCP > Add new MCP server**, or [`examples/cursor-mcp.json`](./examples/cursor-mcp.json) in `~/.cursor/mcp.json`. |
 
-With a key, send it as a header:
+With a key, send it as a header. In Claude Code:
+
+```
+claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp --header "Authorization: Bearer hi_live_YOUR_KEY_HERE"
+```
+
+In Cursor (`~/.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "holdingsintel": {
-      "url": "https://mcp.holdingsintel.com/sse",
+      "url": "https://mcp.holdingsintel.com/mcp",
       "headers": { "Authorization": "Bearer hi_live_YOUR_KEY_HERE" }
     }
   }
 }
 ```
+
+### Stdio bridges (for stdio-only MCP clients)
+
+Most clients connect directly to `https://mcp.holdingsintel.com/mcp` over Streamable HTTP with zero local install. For clients that only spawn local stdio commands, this repository includes zero-dependency thin bridges with a hardcoded HTTPS endpoint, redirects disabled, and environment-only `HOLDINGSINTEL_API_KEY` handling:
+
+- Node.js 20+ package source: [`packages/npm`](./packages/npm) (`@holdingsintel/mcp`)
+- Python 3.10+ package source: [`packages/pypi`](./packages/pypi) (`holdingsintel-mcp`)
 
 ## Tools (24)
 
@@ -75,7 +88,19 @@ Account (1):
 |---|---|
 | `get_my_mcp_status` | Your plan, daily quota and usage so far today |
 
-Every tool carries a title and a read-only or destructive annotation. The server also ships one prompt, `verdict-quick`, for a short Verdict on any ticker. Ideas to try: [`examples/prompts.md`](./examples/prompts.md).
+Every tool carries a title and a read-only or destructive annotation.
+
+## Prompts (5)
+
+| Prompt | What it runs |
+|---|---|
+| `verdict-quick` | One-shot Smart Money Verdict and source links for any ticker |
+| `watchlist-brief` | Smart-money briefing across your Watchlist or a comma-separated ticker list |
+| `13f-season-movers` | Quarterly 13F filing-season briefing on conviction buys, double-downs, and new positions |
+| `stock-conviction-check` | Deep audit combining the Verdict, institutional holders, 13F activity, insiders, activists, and Congress |
+| `fund-vs-fund` | Side-by-side comparison of two hedge funds covering overlap, style DNA, top holdings, and recent moves |
+
+More ideas to try: [`examples/prompts.md`](./examples/prompts.md).
 
 ## Prefer plain HTTP?
 
@@ -83,8 +108,8 @@ The free public signals API needs no key: [`api/`](./api/) has curl, Python and 
 
 ## About the data
 
-The funds that hold 89% of US 13F-disclosed capital ($70.7T, Q2 2026), with filings back to 2014. Form 4 insider trades, Schedule 13D and 13G activist stakes, and STOCK Act disclosures from the House and Senate. Funds file 13F holdings up to 45 days after each quarter ends; insider, activist and Congress filings are checked every 10 to 15 minutes. Not investment advice.
+The funds that hold 89% of US 13F-disclosed capital ($70.7T, Q2 2026), with filings back to 2014. Form 4 insider trades, Schedule 13D and 13G activist stakes, and STOCK Act disclosures from the House and Senate. Funds file 13F holdings up to 45 days after each quarter ends; insider, activist and Congress filings are checked continuously through the day. Not investment advice.
 
 ## License
 
-MIT for this repository: docs, manifest and example configs. The HoldingsIntel platform and its analytics are proprietary.
+MIT for this repository: docs, manifest, bridges and example configs. The HoldingsIntel platform and its analytics are proprietary.

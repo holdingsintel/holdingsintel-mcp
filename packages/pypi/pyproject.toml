@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holdingsintel-mcp"
+version = "2.1.0"
+description = "Zero-dependency stdio bridge to the hosted HoldingsIntel MCP server (SEC 13F, Form 4 insiders, 13D/13G activists, and Congress trades)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+authors = [{ name = "HoldingsIntel" }]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "13f",
+  "sec-filings",
+  "hedge-funds",
+  "insider-trading",
+  "congress-trades",
+  "smart-money",
+  "holdingsintel",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://www.holdingsintel.com/mcp"
+Documentation = "https://www.holdingsintel.com/mcp"
+Repository = "https://github.com/holdingsintel/holdingsintel-mcp"
+Issues = "https://github.com/holdingsintel/holdingsintel-mcp/issues"
+
+[project.scripts]
+holdingsintel-mcp = "holdingsintel_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
