@@ -12,14 +12,15 @@ One URL works in every client. The server speaks Streamable HTTP:
 https://mcp.holdingsintel.com/mcp
 ```
 
-No account needed to start: the free preview gives you 25 calls per day across 16 read-only research tools. A free HoldingsIntel account raises your allowance to 100 calls per day, unlocks exact Verdicts on 12 major stocks plus 5 custom Verdicts per 30 days, and adds Watchlist and saved research lists (`compare_funds` requires Pro or Pro Plus; Pro: 5,000/day; Pro Plus: 10,000/day). Sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > API Keys > Create Key**, and your client config comes back with the key filled in.
+No account needed to start: the free preview gives you 25 calls per day across 16 read-only research tools, including exact Smart Money Verdicts on 12 flagship stocks alongside SEC 13F hedge fund holdings, Form 4 insider trades, Schedule 13D activist stakes, and House/Senate STOCK Act congressional disclosures. A free HoldingsIntel account raises your allowance to 100 calls per day, adds 5 custom Verdicts every 30 days beyond the 12 flagship stocks, and unlocks Watchlist and saved research lists (`compare_funds` requires Pro or Pro Plus; Pro: 5,000/day; Pro Plus: 10,000/day). Sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > API Keys > Create Key**, and your client config comes back with the key filled in.
 
 | Client | Steps |
 |---|---|
 | Claude | **Customize > Connectors > + Add > Add custom connector**. Name it HoldingsIntel, paste the URL, and click **Add**. |
 | ChatGPT | Turn on **Developer Mode** in **Settings > Advanced**, open **Plugins > + > Add custom MCP server**, name it HoldingsIntel, paste the URL, leave authentication set to **No authentication**, and click **Create as a plugin**. |
-| Claude Code | `claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp` |
 | Cursor | **Settings > MCP > Add new MCP server**, or [`examples/cursor-mcp.json`](./examples/cursor-mcp.json) in `~/.cursor/mcp.json`. |
+| Perplexity | **Plugins > Add custom > Connector > Add MCP connector > Remote**. Name it HoldingsIntel, paste the URL, and choose **Streamable HTTP**. |
+| Claude Code | `claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp` |
 
 With a key, send it as a header. In Claude Code:
 

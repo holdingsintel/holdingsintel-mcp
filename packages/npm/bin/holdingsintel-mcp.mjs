@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 export const REMOTE_URL = "https://mcp.holdingsintel.com/mcp";
 export const REMOTE_HOST = "mcp.holdingsintel.com";
-export const BRIDGE_VERSION = "2.1.0";
+export const BRIDGE_VERSION = "2.1.1";
 export const DEFAULT_TIMEOUT_MS = 60_000;
 
 const USAGE = [

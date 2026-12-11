@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holdingsintel-mcp"
-version = "2.1.0"
+version = "2.1.1"
 description = "Zero-dependency stdio bridge to the hosted HoldingsIntel MCP server (SEC 13F, Form 4 insiders, 13D/13G activists, and Congress trades)."
 readme = "README.md"
 license = { text = "MIT" }
