@@ -12,17 +12,19 @@ One URL works in every client. The server speaks Streamable HTTP:
 https://mcp.holdingsintel.com/mcp
 ```
 
-No account needed to start: the free preview gives you 25 calls per day across 16 read-only research tools, including exact Smart Money Verdicts on 12 flagship stocks alongside SEC 13F hedge fund holdings, Form 4 insider trades, Schedule 13D activist stakes, and House/Senate STOCK Act congressional disclosures. A free HoldingsIntel account raises your allowance to 100 calls per day, adds 5 custom Verdicts every 30 days beyond the 12 flagship stocks, and unlocks Watchlist and saved research lists (`compare_funds` requires Pro or Pro Plus; Pro: 5,000/day; Pro Plus: 10,000/day). Sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > API Keys > Create Key**, and your client config comes back with the key filled in.
+No account needed to start: the free preview gives you 25 calls per day across 15 research tools, including exact Smart Money Verdicts on 12 flagship stocks alongside SEC 13F hedge fund holdings, Form 4 insider trades, Schedule 13D/13G activist stakes, and House/Senate STOCK Act congressional disclosures. A free HoldingsIntel account raises your allowance to 100 calls per day, adds 5 custom Verdicts every 30 days beyond the 12 flagship stocks, and unlocks Watchlist and saved research lists. Pro (5,000 calls/day) unlocks unlimited Verdicts, 2 years of 13F history, and `compare_funds`; Pro Plus unlocks 10,000 calls/day and full history back to 2014. Sign in at [holdingsintel.com](https://www.holdingsintel.com), open **Settings > MCP & API**, create your personal key, and copy the ready-to-paste setup for your client.
 
 | Client | Steps |
 |---|---|
-| Claude | **Customize > Connectors > + Add > Add custom connector**. Name it HoldingsIntel, paste the URL, and click **Add**. |
-| ChatGPT | Turn on **Developer Mode** in **Settings > Advanced**, open **Plugins > + > Add custom MCP server**, name it HoldingsIntel, paste the URL, leave authentication set to **No authentication**, and click **Create as a plugin**. |
-| Cursor | **Settings > MCP > Add new MCP server**, or [`examples/cursor-mcp.json`](./examples/cursor-mcp.json) in `~/.cursor/mcp.json`. |
-| Perplexity | **Plugins > Add custom > Connector > Add MCP connector > Remote**. Name it HoldingsIntel, paste the URL, and choose **Streamable HTTP**. |
+| Claude | **Customize > Connectors > Add > Add custom connector**. Name it HoldingsIntel, paste the URL, click **Continue**, and choose **No sign-in** (preview) or **API key** (`Send as: Authorization: Bearer`) with your key. Upgrading an existing preview connection? Remove it under **Connectors > Yours** and add it again. |
+| ChatGPT | On ChatGPT Business, Enterprise, or Edu on the web, open **Plugins > + > Add custom MCP server** (no Developer Mode required). Name it HoldingsIntel, paste the URL, leave authentication set to **No authentication**, and choose **Create as a plugin**. |
+| Gemini | On desktop (personal US account, 18+, English, Keep Activity on), open **Settings > Connected Apps > Custom apps > Add a custom app**, enter the URL, select **Next**, then type `@` in any chat. |
+| Grok | Open **Grok Connectors > New Connector > Custom**, enter the URL, and complete the connection. |
+| Perplexity | On Pro, Max, or Enterprise, open **Plugins > Add custom > Connector > Add MCP connector > Remote** (or **Customize > Connectors**). Name it HoldingsIntel, paste the URL, and choose **Streamable HTTP**. |
+| Cursor | Use the 1-click installer at [holdingsintel.com/mcp](https://www.holdingsintel.com/mcp), open **Settings > MCP > Add new MCP server**, or add [`examples/cursor-mcp.json`](./examples/cursor-mcp.json) to `~/.cursor/mcp.json`. |
 | Claude Code | `claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp` |
 
-With a key, send it as a header. In Claude Code:
+With a personal key, send it via `Authorization: Bearer hi_live_...` or `x-api-key: hi_live_...`. In Claude Code:
 
 ```
 claude mcp add --transport http --scope user holdingsintel https://mcp.holdingsintel.com/mcp --header "Authorization: Bearer hi_live_YOUR_KEY_HERE"
@@ -78,7 +80,7 @@ Saved lists (8, with an API key):
 | `get_saved_list` | One list with its stocks, funds, politicians or insiders |
 | `create_saved_list` | Start a named list |
 | `rename_saved_list` | Rename a list |
-| `delete_saved_list` | Delete a named list |
+| `delete_saved_list` | Delete a list |
 | `add_saved_list_item` | Add a stock, fund, politician or insider to a list |
 | `update_saved_list_item_notes` | Edit the note on a list item |
 | `remove_saved_list_item` | Remove an item from a list |
